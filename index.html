@@ -423,6 +423,80 @@
   .oxkeys{font-size:11px;color:var(--hint);text-align:center;margin:-4px 0 10px;}
   @media (hover:none){.oxkeys{display:none;}}
 
+  /* ---------- ① 選択肢をいったん隠す（想起してから選ぶ） ---------- */
+  .qveil{position:relative;display:flex;flex-direction:column;gap:10px;margin-bottom:16px;
+    width:100%;text-align:left;border-radius:var(--radius);}
+  .qveil .skel{background:var(--surface);border:.5px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;display:flex;align-items:center;gap:12px;filter:blur(1.5px);opacity:.55;}
+  .qveil .skel .key{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--hint);flex-shrink:0;}
+  .qveil .skel i{display:block;height:10px;border-radius:5px;background:var(--line);}
+  .qveil .cover{position:absolute;inset:-4px;border-radius:calc(var(--radius) + 4px);
+    border:1.5px dashed var(--subj-m);background:rgba(255,255,255,.55);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+  .qveil .lead{font-size:13px;color:var(--muted);margin:0;}
+  .qveil .pill{display:inline-flex;align-items:center;gap:8px;background:var(--subj);color:#fff;
+    font-size:15px;font-weight:600;padding:12px 22px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.12);}
+  .qveil .kb{font-size:11px;color:var(--hint);margin:0;}
+  @media (hover:none){.qveil .kb{display:none;}}
+  .qveil:active .pill{transform:scale(.97);}
+  .choices.revealed .choice{animation:chin .28s ease both;}
+  .choices.revealed .choice:nth-child(2){animation-delay:.04s;}
+  .choices.revealed .choice:nth-child(3){animation-delay:.08s;}
+  .choices.revealed .choice:nth-child(4){animation-delay:.12s;}
+  @keyframes chin{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  /* ---------- ② 問題リスト ---------- */
+  .mode.list{background:var(--surface);border:.5px solid var(--line);}
+  .mode.list .lic{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--subj-l);color:var(--subj-d);
+    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;}
+  .mode.list .ttl{color:var(--ink);} .mode.list .dsc{color:var(--muted);}
+  .mode.list .chev2{margin-left:auto;font-size:22px;color:var(--hint);line-height:1;}
+
+  .ql-seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:.5px solid var(--line);
+    border-radius:12px;padding:4px;margin-bottom:10px;}
+  .ql-seg button{border-radius:9px;padding:9px 0;font-size:14px;font-weight:600;color:var(--muted);}
+  .ql-seg button small{font-size:11px;font-weight:600;margin-left:4px;opacity:.8;}
+  .ql-seg button.on{background:var(--subj);color:#fff;}
+  .ql-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px;
+    scrollbar-width:none;}
+  .ql-chips::-webkit-scrollbar{display:none;}
+  .ql-chips button{flex-shrink:0;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;
+    background:var(--surface);border:.5px solid var(--line);color:var(--muted);white-space:nowrap;}
+  .ql-chips button.on{background:var(--subj-d);border-color:var(--subj-d);color:#fff;}
+  .ql-tools{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .ql-search{flex:1;min-width:0;background:var(--surface);border:.5px solid var(--line);border-radius:10px;
+    padding:9px 12px;font-size:14px;font-family:inherit;color:var(--ink);}
+  .ql-search::placeholder{color:var(--hint);}
+  .ql-tog{flex-shrink:0;font-size:12px;font-weight:600;padding:9px 11px;border-radius:10px;
+    background:var(--surface);border:.5px solid var(--line);color:var(--muted);white-space:nowrap;}
+  .ql-tog.on{background:var(--red-l);border-color:var(--red);color:var(--red-d);}
+  .ql-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin:0 2px 8px;}
+  .ql-meta button{font-size:12px;font-weight:600;color:var(--subj-d);}
+
+  .ql-item{background:var(--surface);border:.5px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;}
+  .ql-q{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;}
+  .ql-no{flex-shrink:0;font-size:11px;font-weight:700;color:var(--subj-d);background:var(--subj-l);
+    border-radius:6px;padding:2px 6px;margin-top:2px;font-variant-numeric:tabular-nums;}
+  .ql-txt{flex:1;font-size:14px;line-height:1.6;}
+  .ql-side{flex-shrink:0;display:flex;align-items:center;gap:6px;margin-top:1px;}
+  .ql-st{font-size:10px;font-weight:700;border-radius:6px;padding:2px 6px;white-space:nowrap;}
+  .ql-st.ok{background:var(--green-l);color:var(--green-d);}
+  .ql-st.ng{background:var(--red-l);color:var(--red-d);}
+  .ql-chev{font-size:16px;color:var(--hint);transition:transform .2s;line-height:1;}
+  .ql-item.open .ql-chev{transform:rotate(180deg);}
+  .ql-a{display:none;border-top:.5px dashed var(--line2);padding:12px 14px 14px;background:var(--bg);}
+  .ql-item.open .ql-a{display:block;animation:fade .2s ease;}
+  .ql-ans{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;}
+  .ql-ans .lb{flex-shrink:0;font-size:11px;font-weight:700;color:#fff;background:var(--green);border-radius:6px;padding:3px 7px;margin-top:1px;}
+  .ql-ans .v{font-size:15px;font-weight:600;color:var(--green-dd);line-height:1.5;}
+  .ql-ans .ox{font-size:22px;font-weight:700;line-height:1;}
+  .ql-ans .ox.t{color:var(--green-d);} .ql-ans .ox.f{color:var(--red);}
+  .ql-exp{display:flex;align-items:flex-start;gap:8px;}
+  .ql-exp .lb{flex-shrink:0;font-size:11px;font-weight:700;color:var(--muted);background:var(--line);border-radius:6px;padding:3px 7px;margin-top:1px;}
+  .ql-exp p{margin:0;font-size:13px;line-height:1.7;color:var(--ink);}
+  .ql-empty{text-align:center;color:var(--muted);font-size:13px;padding:28px 0;}
+
   .hidden{display:none!important;}
 </style>
 </head>
@@ -543,6 +617,12 @@
       <span class="badge" id="reviewBadge">3</span>
     </button>
 
+    <button class="mode list" onclick="openQList()">
+      <span class="lic" aria-hidden="true">≡</span>
+      <div><p class="ttl">問題リスト</p><p class="dsc" id="qlDsc">全問の答えと解説を一覧で見直す</p></div>
+      <span class="chev2" aria-hidden="true">›</span>
+    </button>
+
     <p class="section-h">単元別の到達度（弱い順）</p>
     <div class="card mastery" id="masteryList"></div>
 
@@ -618,6 +698,29 @@
     <div class="card cnt-summary" id="qcountSummary"></div>
     <p class="section-h">何問挑戦する？</p>
     <div id="qcountOptions"></div>
+  </section>
+
+  <!-- ============ QUESTION LIST ============ -->
+  <section id="qlist" class="screen">
+    <div class="topbar">
+      <button class="navbtn" onclick="goHome()" aria-label="ホームに戻る"><span class="navarrow">‹</span> 戻る</button>
+      <div style="flex:1;text-align:center">
+        <p class="sub" id="qlSubj">化学基礎</p>
+        <h1 style="font-size:17px">問題リスト</h1>
+      </div>
+      <span style="width:64px"></span>
+    </div>
+    <div class="ql-seg" role="tablist">
+      <button id="qlTab4" class="on" onclick="setQlKind('4')">4択<small id="qlN4"></small></button>
+      <button id="qlTabOx" onclick="setQlKind('ox')">〇×<small id="qlNox"></small></button>
+    </div>
+    <div class="ql-chips" id="qlChips"></div>
+    <div class="ql-tools">
+      <input class="ql-search" id="qlSearch" type="search" placeholder="キーワードで探す" oninput="renderQList()">
+      <button class="ql-tog" id="qlWeak" onclick="toggleQlWeak()">要復習のみ</button>
+    </div>
+    <div class="ql-meta"><span id="qlCount"></span><button id="qlAll" onclick="toggleQlAll()">すべて開く</button></div>
+    <div id="qlBody"></div>
   </section>
 
   <!-- ============ QUIZ ============ -->
@@ -1673,6 +1776,13 @@ function answerOx(q, picked, dontKnow){
     : `次の問題へ <i class="ti ti-arrow-right"></i>`;
   nb.classList.remove("hidden");
 }
+/* 4択：Space / Enter で選択肢を表示 */
+document.addEventListener("keydown",(e)=>{
+  if(!session || session.mode==="ox" || session.mode==="mol") return;
+  if(!document.getElementById("quiz").classList.contains("active")) return;
+  if((e.key===" "||e.key==="Enter") && document.getElementById("qVeil")){ revealChoices(); e.preventDefault(); }
+});
+
 /* 〇×パニックのキーボード操作 */
 document.addEventListener("keydown", (e)=>{
   if(!session || session.mode!=="ox") return;
@@ -1836,17 +1946,16 @@ function renderQuestion(){
   } else if(session.mode==="ox"){
     renderOxPad(q, wrap);
   } else {
-  // choices: 正解=index0、表示時シャッフル
-  const correctText = q.choices[0];
-  const opts = shuffle(q.choices);
-  const keys = ["A","B","C","D"];
-  opts.forEach((opt,i)=>{
-    const b=document.createElement("button");
-    b.className="choice"; b.dataset.text=opt;
-    b.innerHTML=`<span class="key">${keys[i]}</span><span class="txt">${opt}</span>`;
-    b.onclick=()=>answer(q, opt, correctText, b);
-    wrap.appendChild(b);
-  });
+  // ① まず選択肢を隠して、答えを思い浮かべさせる
+  wrap.classList.remove("revealed");
+  const widths=[62,48,70,40];
+  wrap.innerHTML =
+    `<button class="qveil" id="qVeil" onclick="revealChoices()" aria-label="選択肢を表示">`+
+      ["A","B","C","D"].map((k,i)=>`<span class="skel"><span class="key">${k}</span><i style="width:${widths[i]}%"></i></span>`).join("")+
+      `<span class="cover"><p class="lead">答えを頭に思い浮かべたら…</p>`+
+      `<span class="pill">タップで選択肢を表示</span>`+
+      `<p class="kb">Space キーでも表示</p></span>`+
+    `</button>`;
   }
 
   // reset feedback
@@ -1865,6 +1974,103 @@ function renderQuestion(){
   },500);
 
   if(session.mode==="mol") setTimeout(()=>{ if(session && session.mode==="mol" && !molAnswered) openMolPad(); }, 220);
+}
+
+/* ---------- ① 選択肢の表示 ---------- */
+function revealChoices(){
+  if(!session) return;
+  const q = session.queue[session.idx]; if(!q) return;
+  const wrap = document.getElementById("qChoices");
+  if(!document.getElementById("qVeil")) return;
+  const correctText = q.choices[0];
+  const opts = shuffle(q.choices);
+  const keys = ["A","B","C","D"];
+  wrap.innerHTML="";
+  opts.forEach((opt,i)=>{
+    const b=document.createElement("button");
+    b.className="choice"; b.dataset.text=opt;
+    b.innerHTML=`<span class="key">${keys[i]}</span><span class="txt">${opt}</span>`;
+    b.onclick=()=>answer(q, opt, correctText, b);
+    wrap.appendChild(b);
+  });
+  wrap.classList.add("revealed");
+}
+
+/* ---------- ② 問題リスト ---------- */
+let ql = { kind:"4", cat:"", weak:false, open:new Set(), allOpen:false };
+async function openQList(){
+  ql = { kind:"4", cat:"", weak:false, open:new Set(), allOpen:false };
+  document.getElementById("qlSearch").value="";
+  try{ await loadOx(); }catch(e){}
+  show("qlist");
+  renderQList();
+}
+function setQlKind(k){ ql.kind=k; ql.cat=""; ql.open=new Set(); ql.allOpen=false; renderQList(); window.scrollTo(0,0); }
+function setQlCat(c){ ql.cat=c; ql.open=new Set(); ql.allOpen=false; renderQList(); }
+function toggleQlWeak(){ ql.weak=!ql.weak; renderQList(); }
+function toggleQlAll(){ ql.allOpen=!ql.allOpen; ql.open=new Set(); renderQList(); }
+function toggleQlItem(id){
+  const el=document.querySelector(`.ql-item[data-id="${id}"]`); if(!el) return;
+  const open=!el.classList.contains("open");
+  el.classList.toggle("open",open);
+  el.querySelector(".ql-q").setAttribute("aria-expanded",open);
+  if(open) ql.open.add(id); else ql.open.delete(id);
+}
+function qlStatus(id){
+  const w = state.wrong[id];
+  if(w && w.review_status < PASS_TO_CLEAR) return `<span class="ql-st ng">要復習</span>`;
+  let last=null; for(let i=state.logs.length-1;i>=0;i--){ if(state.logs[i].qid===id){ last=state.logs[i]; break; } }
+  if(!last) return "";
+  return last.correct ? `<span class="ql-st ok">✓ 正解</span>` : `<span class="ql-st ng">✗ 不正解</span>`;
+}
+function esc(t){ return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function renderQList(){
+  const subj = state.subject || "化学基礎";
+  document.getElementById("qlSubj").textContent = subj;
+  const four = DB.filter(q=>q.subject===subj);
+  const oxs  = (OX_DB||[]).filter(q=>q.subject===subj);
+  document.getElementById("qlN4").textContent = four.length;
+  document.getElementById("qlNox").textContent = oxs.length;
+  document.getElementById("qlTab4").classList.toggle("on", ql.kind==="4");
+  document.getElementById("qlTabOx").classList.toggle("on", ql.kind==="ox");
+
+  // 単元チップ（4択のみ）
+  const chips = document.getElementById("qlChips");
+  if(ql.kind==="4"){
+    const cats=[...new Set(four.map(q=>q.category))];
+    chips.innerHTML = [["","すべて"],...cats.map(c=>[c,c])]
+      .map(([v,l])=>`<button class="${ql.cat===v?"on":""}" onclick="setQlCat('${v}')">${l}</button>`).join("");
+    chips.classList.remove("hidden");
+  } else chips.classList.add("hidden");
+  const weakBtn=document.getElementById("qlWeak");
+  weakBtn.classList.toggle("hidden", ql.kind!=="4");
+  weakBtn.classList.toggle("on", ql.weak);
+
+  const kw = document.getElementById("qlSearch").value.trim();
+  let list = ql.kind==="4" ? four : oxs;
+  if(ql.kind==="4" && ql.cat) list = list.filter(q=>q.category===ql.cat);
+  if(ql.kind==="4" && ql.weak) list = list.filter(q=>state.wrong[q.id] && state.wrong[q.id].review_status<PASS_TO_CLEAR);
+  if(kw) list = list.filter(q=>(q.question+" "+(q.choices?q.choices[0]:"")+" "+q.explanation).includes(kw));
+
+  document.getElementById("qlCount").textContent = `${list.length}問`;
+  document.getElementById("qlAll").textContent = ql.allOpen ? "すべて閉じる" : "すべて開く";
+
+  const body=document.getElementById("qlBody");
+  if(!list.length){ body.innerHTML=`<p class="ql-empty">該当する問題はありません</p>`; return; }
+  body.innerHTML = list.map((q,i)=>{
+    const open = ql.allOpen || ql.open.has(q.id);
+    const ans = ql.kind==="4"
+      ? `<div class="ql-ans"><span class="lb">答</span><span class="v">${esc(q.choices[0])}</span></div>`
+      : `<div class="ql-ans"><span class="lb">答</span><span class="ox ${q.a?"t":"f"}">${q.a?"〇":"×"}</span><span class="v" style="color:${q.a?"var(--green-dd)":"var(--red-d)"}">${q.a?"正しい":"誤り"}</span></div>`;
+    const no = ql.kind==="4" ? (i+1) : q.n;
+    return `<div class="ql-item${open?" open":""}" data-id="${q.id}">`+
+      `<button class="ql-q" onclick="toggleQlItem('${q.id}')" aria-expanded="${open}">`+
+        `<span class="ql-no">${no}</span><span class="ql-txt">${esc(q.question)}</span>`+
+        `<span class="ql-side">${qlStatus(q.id)}<span class="ql-chev">⌄</span></span>`+
+      `</button>`+
+      `<div class="ql-a">${ans}<div class="ql-exp"><span class="lb">解説</span><p>${esc(q.explanation)}</p></div></div>`+
+    `</div>`;
+  }).join("");
 }
 
 /* ---------- 解答処理 ---------- */
@@ -1956,6 +2162,7 @@ function answerDunno(){
   if(!q) return;
   if(session.mode==="mol"){ answerMol(q, null, true); return; }
   if(session.mode==="ox"){ answerOx(q, null, true); return; }
+  if(document.getElementById("qVeil")) revealChoices();   // わからない時も正解の位置を見せる
   answer(q, null, q.choices[0], null, true);
 }
 
